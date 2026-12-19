@@ -1,5 +1,5 @@
 <header :if={assigns[:current_user]}>
-  <h1><.link nagivate={~p"/"}>Scry <small>v{Application.spec(:scry, :vsn) || "None"}</small></.link></h1>
+  <h1><.link navigate={~p"/"}>Scry <small>v{Application.spec(:scry, :vsn) || "None"}</small></.link></h1>
 </header>
 
 {@inner_content}
