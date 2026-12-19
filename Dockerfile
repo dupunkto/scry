@@ -10,11 +10,13 @@
 #   - https://hub.docker.com/_/debian?tab=tags&page=1&name=bullseye-20250317-slim - for the release image
 #   - Ex: hexpm/elixir:1.18.3-erlang-26.0.2-debian-bullseye-20250317-slim
 
-ARG ELIXIR_VERSION=1.18.3
-ARG OTP_VERSION=26.0.2
-ARG UBUNTU_VERSION=jammy-20250126
+ARG ELIXIR_VERSION
+ARG ERLANG_VERSION
+ARG UBUNTU_VERSION=resolute-20261123
 
-ARG BUILDER_IMAGE="hexpm/elixir:${ELIXIR_VERSION}-erlang-${OTP_VERSION}-ubuntu-${UBUNTU_VERSION}"
+ARG _REQUIRED="${ELIXIR_VERSION:?required}${ERLANG_VERSION:?required}"
+
+ARG BUILDER_IMAGE="hexpm/elixir:${ELIXIR_VERSION%-otp-*}-erlang-${ERLANG_VERSION}-ubuntu-${UBUNTU_VERSION}"
 ARG RUNNER_IMAGE="ubuntu:${UBUNTU_VERSION}"
 
 FROM ${BUILDER_IMAGE} AS builder
